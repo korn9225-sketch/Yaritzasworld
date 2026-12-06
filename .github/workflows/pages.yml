@@ -25,6 +25,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: true
+      - name: Materialize and verify video assets
+        run: |
+          git lfs pull
+          for video in videos/*.mp4; do
+            if head -c 64 "$video" | grep -a -q '^version https://git-lfs.github.com/spec/v1$'; then
+              echo "Git LFS video was not materialized: $video" >&2
+              exit 1
+            fi
+          done
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Assemble static site
