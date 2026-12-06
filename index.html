@@ -493,6 +493,7 @@
         animation-duration: 0.01ms !important;
       }
     }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
   </style>
 </head>
 <body>
@@ -784,6 +785,52 @@
       });
     }, { rootMargin: '-35% 0px -55% 0px' });
     sections.forEach((section) => observer.observe(section));
+  </script>
+  <script>
+    // Snow theme expires Jan 15, 2027 12:00 AM EST (05:00 UTC)
+    (() => {
+      if (Date.now() >= Date.UTC(2027, 0, 15, 5, 0, 0)) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.createElement('canvas');
+      canvas.id = 'snow';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes = [];
+      const resize = () => {
+        w = canvas.width = innerWidth;
+        h = canvas.height = innerHeight;
+        const count = Math.min(160, Math.floor(w * h / 12000));
+        while (flakes.length < count) flakes.push(makeFlake(true));
+        flakes.length = count;
+      };
+      const makeFlake = (anywhere) => ({
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -10,
+        r: 1 + Math.random() * 3,
+        v: 0.5 + Math.random() * 1.5,
+        d: Math.random() * Math.PI * 2
+      });
+      const tick = () => {
+        if (Date.now() >= Date.UTC(2027, 0, 15, 5, 0, 0)) { canvas.remove(); return; }
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.shadowColor = 'rgba(120,150,200,0.6)';
+        ctx.shadowBlur = 3;
+        flakes.forEach((f, i) => {
+          f.d += 0.01;
+          f.y += f.v;
+          f.x += Math.sin(f.d) * 0.6;
+          if (f.y > h + 10) flakes[i] = makeFlake(false);
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      };
+      addEventListener('resize', resize);
+      resize();
+      tick();
+    })();
   </script>
 </body>
 </html>
