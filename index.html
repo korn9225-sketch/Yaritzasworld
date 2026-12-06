@@ -1,414 +1,693 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4D30FFG125"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-4D30FFG125');
-</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A little scrapbook made for an extraordinary mom and her son." />
+  <meta name="description" content="A little love letter and scrapbook for the woman who makes our world feel like home." />
+  <meta name="theme-color" content="#f7f0e9" />
   <title>Her Little Universe</title>
   <style>
     :root {
-      --paper: #fffaf3;
-      --paper-deep: #f4eadc;
-      --ink: #30261f;
-      --muted: #78695d;
-      --coral: #e66f61;
-      --pink: #f5c6bd;
-      --coffee: #8b5e48;
-      --sun: #f7c95c;
-      --line: rgba(48, 38, 31, 0.12);
-      --shadow: 0 18px 50px rgba(88, 57, 35, 0.12);
+      color-scheme: light;
+      --paper: #f7f0e9;
+      --paper-raised: #fffaf5;
+      --paper-deep: #eee2d8;
+      --ink: #322725;
+      --muted: #766963;
+      --rose: #a55357;
+      --rose-dark: #793b43;
+      --rose-pale: #e8c9c4;
+      --feature-bg: #653a40;
+      --feature-highlight: #8a5257;
+      --feature-muted: #f3ddd1;
+      --gold: #c9a878;
+      --line: rgba(50, 39, 37, 0.14);
+      --shadow: 0 24px 70px rgba(62, 39, 36, 0.12);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Trebuchet MS', Arial, sans-serif;
     }
 
     body.dark-mode {
-      --paper: #241e1b;
-      --paper-deep: #332923;
-      --ink: #fff4e7;
-      --muted: #c6b5a6;
-      --coral: #ff8c78;
-      --pink: #754944;
-      --coffee: #c28b6d;
-      --sun: #f6ca66;
-      --line: rgba(255, 244, 231, 0.15);
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
+      color-scheme: dark;
+      --paper: #201b1a;
+      --paper-raised: #2b2322;
+      --paper-deep: #342927;
+      --ink: #f8eee7;
+      --muted: #c3b2a9;
+      --rose: #e9a1a0;
+      --rose-dark: #f0b4b1;
+      --rose-pale: #5e3b3d;
+      --feature-bg: #382629;
+      --feature-highlight: #55383a;
+      --feature-muted: #e0c3ba;
+      --gold: #e1c49b;
+      --line: rgba(248, 238, 231, 0.16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       min-width: 320px;
+      margin: 0;
       overflow-x: hidden;
       color: var(--ink);
       background: var(--paper);
-      font-family: Georgia, 'Times New Roman', serif;
-      line-height: 1.5;
+      font-family: var(--sans);
+      line-height: 1.65;
       transition: background 0.3s ease, color 0.3s ease;
     }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    img, video { max-width: 100%; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    img, video { display: block; max-width: 100%; }
     a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
     .site-header {
       position: sticky;
-      top: 0;
       z-index: 20;
+      top: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      width: 100%;
-      padding: 18px clamp(20px, 5vw, 72px);
-      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      padding: 14px clamp(20px, 5vw, 76px);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--paper) 91%, transparent);
+      backdrop-filter: blur(18px);
     }
-    .brand { color: var(--coral); font-size: 1.35rem; font-weight: 700; text-decoration: none; }
-    .main-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); }
-    .main-nav a { color: var(--muted); font-size: 0.95rem; text-decoration: none; }
-    .main-nav a:hover, .main-nav a.active { color: var(--coral); }
+    .brand {
+      flex: 0 0 auto;
+      color: var(--rose-dark);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      text-decoration: none;
+    }
+    .brand span { color: var(--gold); font-style: normal; }
+    .main-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
+    .main-nav a {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .main-nav a:hover, .main-nav a.active { color: var(--rose-dark); }
     .theme-toggle {
       display: grid;
-      width: 38px;
-      height: 38px;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 50%;
-      color: var(--ink);
-      background: var(--paper-deep);
+      background: var(--paper-raised);
+      font-size: 1.1rem;
     }
 
     .hero {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-      gap: clamp(32px, 8vw, 120px);
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
       align-items: center;
-      max-width: 1280px;
-      min-height: 640px;
+      gap: clamp(48px, 8vw, 120px);
+      width: min(1320px, 100%);
+      min-height: min(790px, calc(100svh - 70px));
       margin: 0 auto;
-      padding: 80px clamp(20px, 6vw, 88px) 90px;
+      padding: 76px clamp(24px, 8vw, 120px) 94px;
     }
-    .eyebrow { margin-bottom: 18px; color: var(--coral); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-    .hero h1 { max-width: 650px; font-size: clamp(3.5rem, 7vw, 7.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.92; }
-    .hero h1 em { color: var(--coral); font-style: normal; }
-    .hero-copy { max-width: 500px; margin: 28px 0; color: var(--muted); font-size: 1.15rem; }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 10%;
+      left: 47%;
+      width: 46vw;
+      height: 46vw;
+      max-width: 620px;
+      max-height: 620px;
+      border: 1px solid var(--rose-pale);
+      border-radius: 50%;
+      content: '';
+      opacity: 0.7;
+    }
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--rose-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 720px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 7.1vw, 7.1rem);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+    }
+    .hero h1 em { color: var(--rose); font-weight: 400; }
+    .hero-copy {
+      max-width: 520px;
+      margin: 28px 0 32px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      line-height: 1.8;
+    }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button {
       display: inline-flex;
+      min-height: 49px;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0 20px;
-      border: 1px solid var(--coral);
+      padding: 0 22px;
+      border: 1px solid var(--feature-bg);
       border-radius: 999px;
-      color: white;
-      background: var(--coral);
+      background: var(--feature-bg);
+      color: #fffaf5;
+      font-size: 0.84rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230, 111, 97, 0.25); }
-    .button.secondary { color: var(--ink); background: transparent; border-color: var(--line); }
-    .hero-art { position: relative; min-height: 470px; }
-    .hero-art::before { content: ''; position: absolute; inset: 8% 0 0 12%; border-radius: 48% 52% 44% 56%; background: var(--pink); transform: rotate(-7deg); }
-    .hero-art::after { content: '♡'; position: absolute; top: 4%; right: 10%; color: var(--coral); font-size: 5rem; transform: rotate(15deg); }
-    .hero-photo { position: absolute; right: 8%; bottom: 2%; width: min(84%, 430px); height: 88%; object-fit: cover; border: 12px solid var(--paper); box-shadow: var(--shadow); transform: rotate(4deg); }
-    .hero-sticker { position: absolute; bottom: 8%; left: 0; z-index: 1; display: grid; width: 130px; height: 130px; place-items: center; padding: 15px; border-radius: 50%; color: var(--ink); background: var(--sun); font-size: 1.05rem; font-weight: 700; text-align: center; transform: rotate(-12deg); }
-
-    .section { max-width: 1180px; margin: 0 auto; padding: 92px clamp(20px, 5vw, 72px); scroll-margin-top: 74px; }
-    .section-tint { max-width: none; background: var(--paper-deep); }
-    .section-inner { max-width: 1036px; margin: 0 auto; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
-    .section-heading h2 { font-size: clamp(2.2rem, 4vw, 4rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
-    .section-heading p { max-width: 360px; color: var(--muted); }
-
-    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
-    .about-photo { width: 100%; max-height: 540px; object-fit: cover; border: 10px solid var(--paper); box-shadow: var(--shadow); transform: rotate(-3deg); }
-    .about-copy p { margin-bottom: 18px; color: var(--muted); font-size: 1.08rem; }
-    .signature { color: var(--coral) !important; font-size: 2rem !important; font-style: italic; }
-    .favorite-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
-    .favorite { padding: 20px; border: 1px solid var(--line); background: var(--paper); }
-    .favorite img { width: 52px; height: 52px; margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
-    .favorite h3 { margin-bottom: 4px; font-size: 1rem; }
-    .favorite p { margin: 0; font-size: 0.9rem; }
-    .kitty-section { position: relative; overflow: hidden; }
-    .kitty-section::after { content: '♡'; position: absolute; top: 48px; right: 8%; color: var(--pink); font-size: 9rem; line-height: 1; transform: rotate(15deg); }
-    .kitty-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
-    .kitty-card { display: flex; align-items: center; gap: 24px; padding: 28px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); transform: rotate(-2deg); }
-    .kitty-card img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 8px solid var(--pink); }
-    .kitty-card h3 { margin-bottom: 8px; color: var(--coral); font-size: 1.8rem; font-weight: 400; }
-    .kitty-card p { color: var(--muted); }
-    .kitty-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .kitty-note { min-height: 150px; padding: 20px; border: 1px solid var(--line); background: var(--paper); }
-    .kitty-note:nth-child(2) { transform: translateY(18px); }
-    .kitty-note span { display: block; margin-bottom: 12px; color: var(--coral); font-size: 1.5rem; }
-    .kitty-note h3 { margin-bottom: 6px; font-size: 1rem; }
-    .kitty-note p { color: var(--muted); font-size: 0.9rem; }
-
-    .note-wrap { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; padding: 26px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); }
-    .note-label { margin-bottom: 5px; color: var(--coral); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-    .note-box { min-height: 58px; font-size: 1.4rem; }
-    .memory-grid { display: grid; grid-template-columns: 1.15fr 0.85fr 0.85fr; grid-auto-rows: 240px; gap: 16px; margin-top: 44px; }
-    .memory { position: relative; overflow: hidden; border: 8px solid var(--paper); box-shadow: var(--shadow); cursor: pointer; }
-    .memory:first-child { grid-row: span 2; }
-    .memory img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-    .memory:hover img { transform: scale(1.05); }
-    .memory figcaption { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 8px 10px; color: white; background: rgba(48, 38, 31, 0.75); font-size: 0.9rem; }
-    .photo-collection { margin-top: 28px; }
-    .photo-collection h3 { margin-bottom: 14px; color: var(--coral); font-size: 1.15rem; font-weight: 400; }
-    .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .photo-card { overflow: hidden; border: 6px solid var(--paper); background: var(--paper); box-shadow: var(--shadow); }
-    .photo-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; cursor: pointer; }
-    .photo-card figcaption { padding: 10px; color: var(--muted); font-size: 0.85rem; }
-    .art-shelf { margin-top: 56px; padding-top: 38px; border-top: 1px solid var(--line); }
-    .art-shelf-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
-    .art-shelf-header h3 { font-size: 1.7rem; font-weight: 400; }
-    .art-shelf-header p { max-width: 390px; color: var(--muted); }
-    .art-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .art-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
-    .art-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; cursor: pointer; }
-    .art-card figcaption { padding: 9px 10px; color: var(--muted); font-size: 0.8rem; }
-
-    .music-card { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 28px; align-items: center; padding: 34px; background: var(--coffee); color: #fff8ef; box-shadow: var(--shadow); }
-    .music-card h3 { margin-bottom: 8px; font-size: 2rem; font-weight: 400; }
-    .music-card p { color: #f4d8c9; }
-    .music-card .song-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 110px;
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(121, 59, 67, 0.2); }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .hero-portrait { position: relative; width: min(100%, 440px); margin: 0 auto; }
+    .hero-portrait::before {
+      position: absolute;
+      inset: -18px 22px 18px -18px;
+      border: 1px solid var(--gold);
+      content: '';
+      transform: rotate(-4deg);
+    }
+    .hero-photo {
+      position: relative;
       width: 100%;
-      padding: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff8ef;
-      font-size: clamp(1.25rem, 2vw, 2rem);
-      font-weight: 700;
+      aspect-ratio: 0.79;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: var(--shadow);
+    }
+    .portrait-note {
+      position: absolute;
+      right: -24px;
+      bottom: 30px;
+      max-width: 205px;
+      padding: 15px 19px;
+      background: var(--paper-raised);
+      box-shadow: var(--shadow);
+      color: var(--rose-dark);
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-style: italic;
+      line-height: 1.35;
+      transform: rotate(3deg);
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .section { scroll-margin-top: 82px; padding: 104px clamp(22px, 6vw, 88px); }
+    .section-inner { width: min(1120px, 100%); margin: 0 auto; }
+    .section-tint { background: var(--paper-deep); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .section-heading h2 {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.65rem);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+    .section-heading > p { max-width: 350px; margin: 0 0 5px; color: var(--muted); }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.84fr) minmax(0, 1.16fr);
+      align-items: center;
+      gap: clamp(42px, 8vw, 110px);
+    }
+    .letter-photo-wrap { position: relative; max-width: 460px; }
+    .letter-photo-wrap::after {
+      position: absolute;
+      z-index: 0;
+      inset: 20px -20px -20px 20px;
+      border: 1px solid var(--gold);
+      content: '';
+    }
+    .letter-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 0.88;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+    .letter-copy { max-width: 620px; }
+    .letter-copy h2 {
+      margin: 0 0 24px;
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4.3vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: -0.05em;
+      line-height: 1.06;
+    }
+    .letter-copy p { margin: 0 0 18px; color: var(--muted); font-family: var(--serif); font-size: 1.12rem; line-height: 1.85; }
+    .letter-copy .letter-emphasis { color: var(--ink); font-size: 1.26rem; }
+    .signature { margin-top: 27px !important; color: var(--rose-dark) !important; font-size: 1.8rem !important; font-style: italic; }
+
+    .vow {
+      position: relative;
+      overflow: hidden;
+      padding: 102px 24px;
+      background:
+        radial-gradient(ellipse at 50% 120%, var(--feature-highlight), transparent 58%),
+        var(--feature-bg);
+      color: #fff8f1;
       text-align: center;
     }
-    .music-card iframe { width: 100%; height: 120px; border: 0; }
+    .vow::before, .vow::after {
+      position: absolute;
+      color: rgba(255, 248, 241, 0.13);
+      content: '♡';
+      font-family: var(--serif);
+      font-size: clamp(8rem, 20vw, 18rem);
+      line-height: 1;
+    }
+    .vow::before { top: -25px; left: 5%; transform: rotate(-15deg); }
+    .vow::after { right: 4%; bottom: -50px; transform: rotate(15deg); }
+    .vow-inner { position: relative; z-index: 1; width: min(870px, 100%); margin: 0 auto; }
+    .vow .eyebrow { color: var(--gold); }
+    .vow blockquote {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 4.7rem);
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    .vow p { max-width: 600px; margin: 26px auto 0; color: var(--feature-muted); font-family: var(--serif); font-size: 1.13rem; }
 
-    .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .video-item { overflow: hidden; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 8px 24px rgba(88, 57, 35, 0.08); }
-    .video-wrapper { position: relative; background: #15110f; }
-    .video-item video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-    .video-play-button { position: absolute; top: 50%; left: 50%; padding: 11px 16px; border: 0; border-radius: 999px; color: white; background: rgba(48, 38, 31, 0.82); font-weight: 700; transform: translate(-50%, -50%); }
+    .little-things { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .little-thing { overflow: hidden; border: 1px solid var(--line); background: var(--paper-raised); }
+    .little-thing img { width: 100%; aspect-ratio: 0.92; object-fit: cover; }
+    .little-thing div { padding: 17px 18px 20px; }
+    .little-thing h3 { margin: 0 0 4px; color: var(--rose-dark); font-family: var(--serif); font-size: 1.22rem; font-weight: 400; }
+    .little-thing p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .reminder-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      background: var(--paper-raised);
+      box-shadow: var(--shadow);
+    }
+    .reminder-label { margin: 0 0 8px; color: var(--rose-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+    .reminder-message { min-height: 56px; margin: 0; font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.4; }
+
+    .memory-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 190px; gap: 14px; }
+    .memory {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      background: var(--paper-raised);
+      cursor: zoom-in;
+    }
+    .memory:nth-child(1), .memory:nth-child(6) { grid-column: span 5; grid-row: span 2; }
+    .memory:nth-child(2), .memory:nth-child(4) { grid-column: span 4; }
+    .memory:nth-child(3), .memory:nth-child(5), .memory:nth-child(7), .memory:nth-child(8) { grid-column: span 3; }
+    .memory img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .memory:hover img { transform: scale(1.045); }
+    .memory figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 38px 16px 13px;
+      background: linear-gradient(transparent, rgba(28, 19, 19, 0.72));
+      color: #fff8f1;
+      font-family: var(--serif);
+      font-size: 1rem;
+    }
+
+    .art-shelf { margin-top: 80px; padding-top: 54px; border-top: 1px solid var(--line); }
+    .art-shelf .section-heading h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
+    .art-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .art-card { overflow: hidden; margin: 0; border: 1px solid var(--line); background: var(--paper-raised); }
+    .art-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .art-card figcaption { padding: 11px 13px; color: var(--muted); font-size: 0.84rem; }
+
+    .music-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+      align-items: center;
+      gap: 40px;
+      padding: clamp(28px, 5vw, 58px);
+      background: var(--feature-bg);
+      box-shadow: var(--shadow);
+      color: #fff8f1;
+    }
+    .music-card .eyebrow { color: var(--gold); }
+    .music-card h3 { margin: 0 0 13px; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.08; }
+    .music-card p { margin: 0; color: var(--feature-muted); }
+    .music-card iframe { display: block; width: 100%; height: 120px; border: 0; background: #fff; }
+
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .video-item { overflow: hidden; border: 1px solid var(--line); background: var(--paper-raised); }
+    .video-wrapper { position: relative; background: #171313; }
+    .video-item video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+    .video-play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 106px;
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      background: rgba(35, 25, 24, 0.82);
+      color: white;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transform: translate(-50%, -50%);
+    }
     .video-play-button:disabled { cursor: not-allowed; }
     .video-item.playing .video-play-button { opacity: 0; pointer-events: none; }
-    .video-name { display: block; padding: 14px; font-size: 0.95rem; }
+    .video-name { display: block; padding: 13px 16px; font-family: var(--serif); font-size: 1.02rem; }
 
-    .footer { padding: 50px 20px 70px; color: var(--muted); text-align: center; }
-    .footer strong { display: block; margin-bottom: 8px; color: var(--coral); font-size: 1.2rem; }
-    .fullscreen-overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(20, 14, 11, 0.94); }
+    .closing-note {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 28px 0 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+      line-height: 1.65;
+      text-align: center;
+    }
+    .closing-note strong { color: var(--rose-dark); font-weight: 400; }
+    .footer { padding: 50px 20px 62px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+    .footer strong { display: block; margin-bottom: 8px; color: var(--rose-dark); font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+    .footer p { margin: 0; font-size: 0.88rem; }
+
+    .fullscreen-overlay {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(20, 14, 14, 0.95);
+    }
     .fullscreen-overlay.visible { display: flex; }
     .fullscreen-image { max-width: 92vw; max-height: 88vh; object-fit: contain; }
-    .fullscreen-close { position: absolute; top: 22px; right: 24px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.5); border-radius: 50%; color: white; background: transparent; font-size: 1.8rem; }
-
-    @media (max-width: 800px) {
-      .main-nav { gap: 12px; }
-      .main-nav a { font-size: 0.82rem; }
-      .hero { grid-template-columns: 1fr; padding-top: 58px; }
-      .hero-art { min-height: 390px; max-width: 500px; width: 100%; margin: 0 auto; }
-      .about-grid, .music-card { grid-template-columns: 1fr; gap: 34px; }
-      .kitty-grid { grid-template-columns: 1fr; gap: 34px; }
-      .photo-grid, .art-grid { grid-template-columns: repeat(2, 1fr); }
-      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fullscreen-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      font-size: 1.7rem;
     }
-    @media (max-width: 560px) {
-      .site-header { align-items: flex-start; flex-wrap: wrap; }
-      .main-nav { order: 3; width: 100%; min-width: 0; justify-content: flex-start; gap: 16px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: thin; }
-      .main-nav a { flex: 0 0 auto; font-size: 0.76rem; white-space: nowrap; }
-      .hero { min-height: auto; padding-bottom: 50px; }
-      .hero h1 { font-size: 3.7rem; }
-      .hero-art { min-height: 330px; }
-      .hero-sticker { width: 100px; height: 100px; font-size: 0.86rem; }
-      .section { padding-top: 64px; padding-bottom: 64px; }
-      .section-heading { display: block; }
-      .section-heading h2 { margin-bottom: 14px; }
-      .note-wrap, .favorite-list { grid-template-columns: 1fr; }
-      .kitty-list { grid-template-columns: 1fr; }
-      .kitty-note:nth-child(2) { transform: none; }
-      .art-shelf-header { display: block; }
-      .art-shelf-header h3 { margin-bottom: 8px; }
-      .memory-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
-      .memory:first-child { grid-row: span 2; }
-      .video-grid { grid-template-columns: 1fr; }
-      .music-card { padding: 24px; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr); gap: 42px; padding-right: 7vw; padding-left: 7vw; }
+      .main-nav { gap: 14px; }
+      .main-nav a { font-size: 0.7rem; }
+      .letter-grid { gap: 52px; }
+      .little-things { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .memory-grid { grid-auto-rows: 160px; }
+    }
+    @media (max-width: 650px) {
+      .site-header { flex-wrap: wrap; gap: 10px 16px; padding: 12px 18px 8px; }
+      .brand { font-size: 1.12rem; }
+      .theme-toggle { width: 38px; height: 38px; margin-left: auto; }
+      .main-nav { order: 3; display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 7px 4px; overflow: visible; padding: 5px 0 8px; }
+      .main-nav a { font-size: 0.64rem; white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 52px; padding: 60px 27px 78px; }
+      .hero::before { top: 49%; left: 13%; width: 80vw; height: 80vw; }
+      .hero h1 { font-size: clamp(3.5rem, 16vw, 5.2rem); }
+      .hero-copy { margin: 22px 0 27px; font-size: 1.05rem; }
+      .hero-portrait { width: min(78%, 360px); margin-right: 9%; }
+      .portrait-note { right: -35px; max-width: 170px; padding: 12px 14px; font-size: 0.92rem; }
+      .scroll-cue { bottom: 24px; }
+      .section { padding: 72px 22px; }
+      .section-heading { display: block; margin-bottom: 30px; }
+      .section-heading > p { margin-top: 14px; }
+      .letter-grid { grid-template-columns: 1fr; gap: 48px; }
+      .letter-photo-wrap { width: 82%; margin: 0 auto 0 5%; }
+      .letter-copy h2 { font-size: 2.8rem; }
+      .vow { padding: 78px 24px; }
+      .vow::before { left: -7%; }
+      .vow::after { right: -10%; }
+      .reminder-card { grid-template-columns: 1fr; }
+      .reminder-card .button { justify-self: start; }
+      .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 10px; }
+      .memory:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+      .memory:nth-child(1), .memory:nth-child(6) { grid-row: span 2; }
+      .memory figcaption { padding: 32px 10px 9px; font-size: 0.84rem; }
+      .art-shelf { margin-top: 58px; padding-top: 42px; }
+      .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .art-card figcaption { padding: 9px 10px; font-size: 0.76rem; }
+      .music-card { grid-template-columns: 1fr; gap: 26px; }
+      .video-grid { grid-template-columns: 1fr; gap: 15px; }
+    }
+    @media (max-width: 390px) {
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .little-things { grid-template-columns: 1fr; }
+      .little-thing img { aspect-ratio: 1.1; }
+      .memory-grid { grid-auto-rows: 125px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">her little universe ✦</a>
+    <a class="brand" href="#top">her little universe <span>✦</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a class="active" href="#top">Home</a>
-      <a href="#about">About her</a>
-      <a href="#hello-kitty">Hello Kitty</a>
+      <a href="#letter">Your letter</a>
+      <a href="#little-things">Little things</a>
       <a href="#memories">Memories</a>
-      <a href="#music">Music</a>
+      <a href="#music">Soundtrack</a>
       <a href="#videos">Videos</a>
     </nav>
-    <button id="darkModeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode"><span id="themeIcon">☾</span></button>
+    <button id="darkModeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span></button>
   </header>
 
   <main>
     <section id="top" class="hero">
-      <div>
-        <p class="eyebrow">A tiny corner of the internet, made for her</p>
-        <h1>She makes the world feel <em>softer.</em></h1>
-        <p class="hero-copy">A scrapbook for a beautiful mom, a devoted mama, and the woman who deserves an iced coffee break every single day.</p>
+      <div class="hero-message">
+        <p class="eyebrow">A little love, written down</p>
+        <h1>To the woman who makes <em>everything feel like home.</em></h1>
+        <p class="hero-copy">For the days that rush by too quickly, and for the moments you forget to see yourself the way we see you: loved beyond words, and at the heart of all of this.</p>
         <div class="hero-actions">
-          <a class="button" href="#about">Meet her world</a>
-          <a class="button secondary" href="#memories">See the memories</a>
+          <a class="button" href="#letter">Read your letter</a>
+          <a class="button secondary" href="#memories">Wander through our memories</a>
         </div>
       </div>
-      <div class="hero-art">
-        <img class="hero-photo" src="images/her-profile.png" alt="Portrait of her" />
-        <div class="hero-sticker">best mama<br />in the universe ♡</div>
+      <div class="hero-portrait">
+        <img class="hero-photo lightbox-image" src="images/her-profile.png" alt="A portrait of her" role="button" tabindex="0" aria-label="View portrait larger" />
+        <div class="portrait-note">Our little world is brighter because of you. ♡</div>
+      </div>
+      <a class="scroll-cue" href="#letter">A letter for you&nbsp; ↓</a>
+    </section>
+
+    <section id="letter" class="section section-tint">
+      <div class="section-inner letter-grid">
+        <div class="letter-photo-wrap">
+          <img class="letter-photo lightbox-image" src="images/her-son-collage.png" alt="Her and her son together" role="button" tabindex="0" aria-label="View this photo larger" />
+        </div>
+        <article class="letter-copy">
+          <p class="eyebrow">From my heart to yours</p>
+          <h2>There is no place quite like being loved by you.</h2>
+          <p class="letter-emphasis">I hope you know that what you give us is bigger than you can see from inside the busy days.</p>
+          <p>It is in the warmth you bring into a room, in the care tucked into the little things, and in the way your love makes our boy's world feel safe and full. He may be too little to put it into words right now, but one day he will understand just how lucky he is to call you Mom.</p>
+          <p>And I hope that, on the days you feel tired or wonder if you're doing enough, you can come back to this and remember: our home is softer, our laughter comes easier, and our lives are more beautiful because you are in them.</p>
+          <p class="signature">All my love, always ♡</p>
+        </article>
       </div>
     </section>
 
-    <section id="about" class="section section-tint">
-      <div class="section-inner about-grid">
-        <img class="about-photo" src="images/her-son-collage.png" alt="Her and her son together" />
-        <div class="about-copy">
-          <p class="eyebrow">About her</p>
-          <h2>The heart of this whole place.</h2>
-          <p>She is thoughtful, funny, strong, and the kind of person who gives her whole heart to the people she loves. Her son is her favorite person, her biggest joy, and the sweetest part of her story.</p>
-          <p>This page is a small celebration of the things that make her smile: family memories, Hello Kitty joy, a perfectly cold Starbucks iced coffee, and a good song playing in the background.</p>
-          <p class="signature">made with love, always ♡</p>
-          <div class="favorite-list">
-            <article class="favorite"><img src="images/treat-hello-kitty.png" alt="Hello Kitty" /><h3>Hello Kitty girl</h3><p>A little extra cute goes a long way.</p></article>
-            <article class="favorite"><img src="images/treat-coffee.png" alt="Iced coffee" /><h3>Iced coffee loyalist</h3><p>Starbucks, extra joy, no notes.</p></article>
-            <article class="favorite"><img src="images/hero-son.png" alt="Her son" /><h3>His whole world</h3><p>Her favorite title is Mom.</p></article>
-          </div>
-        </div>
+    <section class="vow" aria-label="A reminder of how much she is loved">
+      <div class="vow-inner">
+        <p class="eyebrow">If you remember only one thing</p>
+        <blockquote>“You are not just part of our story.<br />You are the reason it feels like home.”</blockquote>
+        <p>In all the ordinary days still to come, may you always feel how deeply you are cherished in this family you make whole.</p>
       </div>
     </section>
 
-    <section id="hello-kitty" class="section kitty-section">
-      <div class="section-inner kitty-grid">
-        <div class="kitty-card">
-          <img src="images/treat-hello-kitty.png" alt="Hello Kitty" />
-          <div><p class="eyebrow">Her cute corner</p><h3>Hello Kitty approved.</h3><p>A little pink, a little sweet, and exactly the right amount of adorable.</p></div>
-        </div>
-        <div>
-          <div class="section-heading"><div><p class="eyebrow">Tiny joys</p><h2>More cute things for her.</h2></div><p>Because every lovely universe needs a little Hello Kitty magic.</p></div>
-          <div class="kitty-list">
-            <article class="kitty-note"><span>♡</span><h3>Soft mornings</h3><p>Comfy clothes, a calm start, and something pink nearby.</p></article>
-            <article class="kitty-note"><span>✦</span><h3>Sweet breaks</h3><p>An iced Starbucks coffee tastes better with a little sparkle.</p></article>
-            <article class="kitty-note"><span>☻</span><h3>Happy heart</h3><p>Her son, her favorite people, and all the tiny reasons to smile.</p></article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section id="little-things" class="section">
       <div class="section-inner">
-        <div class="section-heading"><div><p class="eyebrow">A note for today</p><h2>Because she deserves to hear it.</h2></div><p>Press the button whenever the day needs a little more kindness.</p></div>
-        <div class="note-wrap"><div><p class="note-label">little reminder</p><div id="noteDisplay" class="note-box" aria-live="polite">You are doing better than you think, mama.</div></div><button id="reminderButton" class="button" type="button">Give me one</button></div>
+        <div class="section-heading">
+          <div><p class="eyebrow">All the things that feel like you</p><h2>The little joys deserve a place here, too.</h2></div>
+          <p>Because loving someone means loving the small things that make their eyes light up.</p>
+        </div>
+        <div class="little-things">
+          <article class="little-thing"><img src="images/treat-hello-kitty.png" alt="Hello Kitty keepsake" /><div><h3>A little Hello Kitty magic</h3><p>Sweet, familiar, and unapologetically cute.</p></div></article>
+          <article class="little-thing"><img src="images/treat-coffee.png" alt="An iced coffee treat" /><div><h3>Your coffee moment</h3><p>A little pause in the day, made just for you.</p></div></article>
+          <article class="little-thing"><img src="images/treat-cups.png" alt="Colorful coffee cups" /><div><h3>Something pretty to sip</h3><p>Because even a small treat can turn a day around.</p></div></article>
+          <article class="little-thing"><img src="images/treat-frappe.png" alt="A sweet blended coffee drink" /><div><h3>A little extra sweetness</h3><p>One more tiny reason to smile.</p></div></article>
+        </div>
       </div>
     </section>
 
-    <section id="memories" class="section section-tint">
+    <section class="section section-tint">
       <div class="section-inner">
-        <div class="section-heading"><div><p class="eyebrow">The memory wall</p><h2>Her favorite people & moments.</h2></div><p>Every photo holds a little piece of the love that makes this family special.</p></div>
+        <div class="section-heading">
+          <div><p class="eyebrow">Open whenever you need it</p><h2>For the days you forget how wonderful you are.</h2></div>
+          <p>A little reminder, for the woman who gives so much of her heart to everyone else.</p>
+        </div>
+        <div class="reminder-card">
+          <div><p class="reminder-label">Keep this close</p><p id="noteDisplay" class="reminder-message" aria-live="polite">You are doing better than you think, and you are loved more than you know.</p></div>
+          <button id="reminderButton" class="button" type="button">A little reminder</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories" class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div><p class="eyebrow">Our story, in little pieces</p><h2>Keep these close to your heart.</h2></div>
+          <p>Every picture is a small window back into the people, love, and moments that make this life yours.</p>
+        </div>
         <div class="memory-grid">
-          <figure class="memory"><img src="images/her-son-collage.png" alt="Her and her son" /><figcaption>Her favorite adventure buddy.</figcaption></figure>
-          <figure class="memory"><img src="images/hero-son.png" alt="Her son smiling" /><figcaption>Her favorite little guy.</figcaption></figure>
-          <figure class="memory"><img src="images/son-collage.png" alt="A collage of her son" /><figcaption>Love, in every frame.</figcaption></figure>
-          <figure class="memory"><img src="images/Queen story.jpg" alt="A special memory" /><figcaption>The story keeps getting sweeter.</figcaption></figure>
-          <figure class="memory"><img src="images/Queen story2.jpg" alt="Another special memory" /><figcaption>Her kind of beautiful.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/hero-son.png" alt="Her son smiling" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>One of your favorite reasons to smile.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/son-collage.png" alt="A collage of her son" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>A little life, growing before your eyes.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/Queen story.jpg" alt="A special family memory" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>A page in your story.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/Queen story2.jpg" alt="Another special family memory" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>Love, just as it is.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/503352793_24471110695823330_4804929435708250502_n.jpg" alt="Her and her son at a colorful mural" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>A colorful day together.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/508291107_24566901002910965_4663434607102707782_n.jpg" alt="Her and her son sharing a quiet moment" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>The quiet moments stay with us.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/515838864_24727785306822533_8859830041029197091_n.jpg" alt="Her son dressed up" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>Growing up, one lovely day at a time.</figcaption></figure>
+          <figure class="memory"><img class="lightbox-image" src="images/516444396_24751967437737653_8667184845216661235_n.jpg" alt="A family portrait" role="button" tabindex="0" aria-label="View this photo larger" /><figcaption>One family, so much love.</figcaption></figure>
         </div>
-        <div class="photo-collection">
-          <h3>New family moments</h3>
-          <div class="photo-grid">
-            <figure class="photo-card"><img src="images/503352793_24471110695823330_4804929435708250502_n.jpg" alt="Her and her son at a colorful mural" /><figcaption>A colorful day out together.</figcaption></figure>
-            <figure class="photo-card"><img src="images/508291107_24566901002910965_4663434607102707782_n.jpg" alt="Her and her son sharing a quiet moment" /><figcaption>Quiet moments, big love.</figcaption></figure>
-            <figure class="photo-card"><img src="images/515838864_24727785306822533_8859830041029197091_n.jpg" alt="Her son dressed up" /><figcaption>Look at this handsome guy.</figcaption></figure>
-            <figure class="photo-card"><img src="images/516444396_24751967437737653_8667184845216661235_n.jpg" alt="A new family portrait" /><figcaption>Another page in their story.</figcaption></figure>
-          </div>
-        </div>
+
         <div class="art-shelf">
-          <div class="art-shelf-header"><h3>Her imagination shelf</h3><p>Dreamy art, heroic moods, and a little Hello Kitty magic, all sorted into their own corner.</p></div>
+          <div class="section-heading">
+            <div><p class="eyebrow">A little room for imagination</p><h2>Her story, in a thousand colors.</h2></div>
+            <p>Dreamy art, brave hearts, family adventures, and a little Hello Kitty magic.</p>
+          </div>
           <div class="art-grid">
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_3pqcmu3pqcmu3pqc.jpg" alt="Illustrated mother and child adventure" /><figcaption>Adventure mode.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_aopl6uaopl6uaopl.jpg" alt="Illustrated heroic woman" /><figcaption>Her superhero era.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_kuedrukuedrukued.jpg" alt="Illustrated woman with Hello Kitty" /><figcaption>Hello Kitty comfort.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_pjhbolpjhbolpjhb.jpg" alt="Illustrated fantasy family scene" /><figcaption>A little fantasy.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_sj6ij3sj6ij3sj6i.jpg" alt="Illustrated heroic woman with a shield" /><figcaption>Brave and bright.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_tvuqhutvuqhutvuq.jpg" alt="Illustrated heroic woman in a magical world" /><figcaption>Made of magic.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_w6teypw6teypw6te.jpg" alt="Illustrated family adventure" /><figcaption>Family quest.</figcaption></figure>
-            <figure class="art-card"><img src="images/Gemini_Generated_Image_you3rkyou3rkyou3.jpg" alt="Illustrated Hello Kitty queen" /><figcaption>Queen energy.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_3pqcmu3pqcmu3pqc.jpg" alt="Illustrated mother and child adventure" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>An adventure together.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_aopl6uaopl6uaopl.jpg" alt="Illustrated heroic woman" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>Her own kind of hero.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_kuedrukuedrukued.jpg" alt="Illustrated woman with Hello Kitty" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>A familiar bit of magic.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_pjhbolpjhbolpjhb.jpg" alt="Illustrated fantasy family scene" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>A little fantasy.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_sj6ij3sj6ij3sj6i.jpg" alt="Illustrated heroic woman with a shield" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>Brave, always.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_tvuqhutvuqhutvuq.jpg" alt="Illustrated heroic woman in a magical world" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>Made of a little magic.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_w6teypw6teypw6te.jpg" alt="Illustrated family adventure" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>Every good quest, together.</figcaption></figure>
+            <figure class="art-card"><img class="lightbox-image" src="images/Gemini_Generated_Image_you3rkyou3rkyou3.jpg" alt="Illustrated Hello Kitty queen" role="button" tabindex="0" aria-label="View illustration larger" /><figcaption>Queen of her own universe.</figcaption></figure>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="music" class="section">
+    <section id="music" class="section section-tint">
       <div class="section-inner">
-        <div class="section-heading"><div><p class="eyebrow">The soundtrack</p><h2>Press play on her little world.</h2></div><p>Some songs just belong to a person. This one is for her.</p></div>
-        <div class="music-card"><div><h3>This is my song to her.</h3><p>For the woman I love, the best mom, and the softest place in my world.</p></div><iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=1142202206/size=large/bgcol=ffffff/linkcol=de270f/tracklist=false/artwork=small/track=3086241985/transparent=true/" title="Best Of Me by Wisdom in Chains" seamless><a href="https://wisdom-in-chains.bandcamp.com/album/the-god-rhythm">The God Rhythm by Wisdom in Chains</a></iframe></div>
+        <div class="section-heading">
+          <div><p class="eyebrow">A song for you</p><h2>Some feelings sound better as music.</h2></div>
+          <p>Press play and stay right here. This little corner is yours.</p>
+        </div>
+        <div class="music-card">
+          <div><p class="eyebrow">For the woman I love</p><h3>A song that says what my heart is trying to.</h3><p>For you, for us, and for all the good days still waiting around the corner.</p></div>
+          <iframe src="https://bandcamp.com/EmbeddedPlayer/album=1142202206/size=large/bgcol=ffffff/linkcol=de270f/tracklist=false/artwork=small/track=3086241985/transparent=true/" title="Best Of Me by Wisdom in Chains" loading="lazy" allow="autoplay" seamless><a href="https://wisdom-in-chains.bandcamp.com/album/the-god-rhythm">The God Rhythm by Wisdom in Chains</a></iframe>
+        </div>
       </div>
     </section>
 
-    <section id="videos" class="section section-tint">
+    <section id="videos" class="section">
       <div class="section-inner">
-        <div class="section-heading"><div><p class="eyebrow">Her little cinema</p><h2>Press play, smile, repeat.</h2></div><p>Every video plays right here, so you can watch without leaving the page.</p></div>
-        <div class="video-grid">
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Clerks 2 - Goodbye Horses"><source src="videos/Clerks%202%20-%20Goodbye%20Horses.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Clerks 2 - Goodbye Horses</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Stewie as the pinball"><source src="videos/Stewie%20as%20the%20pinball.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Stewie as the pinball</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Q.LAZZARUS - Goodbye Horses"><source src="videos/Q.LAZZARUS%20-%20Goodbye%20Horses.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Q.LAZZARUS - Goodbye Horses</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Family Guy - Chris dances like Buffalo Bill"><source src="videos/family%20guy%20-%20chris%20dances%20like%20buffalo%20bill.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Family Guy - Chris dances like Buffalo Bill</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Make Him in the Style of Family Guy"><source src="videos/make_him_in_the_style_of_famil.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Make Him in the Style of Family Guy</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Morgan Wallen - Love Somebody (Audio)"><source src="videos/Morgan%20Wallen%20-%20Love%20Somebody%20(Audio).mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Morgan Wallen - Love Somebody (Audio)</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Morgan Wallen - Love Somebody (Audio) - web"><source src="videos/Morgan%20Wallen%20-%20Love%20Somebody%20(Audio)%20-%20web.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Morgan Wallen - Love Somebody (Audio) - web</span></article>
-          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Morgan Wallen - Smile (Official Music Video)"><source src="videos/Morgan%20Wallen%20-%20Smile%20(Official%20Music%20Video).mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Morgan Wallen - Smile (Official Music Video)</span></article>
+        <div class="section-heading">
+          <div><p class="eyebrow">Our little cinema</p><h2>Press play. Stay a while.</h2></div>
+          <p>Every video plays right here on the page, so your little trip down memory lane never has to leave home.</p>
         </div>
+        <div class="video-grid">
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Clerks 2 - Goodbye Horses"><source src="videos/Clerks%202%20-%20Goodbye%20Horses.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Clerks 2 - Goodbye Horses</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Stewie as the pinball"><source src="videos/Stewie%20as%20the%20pinball.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Stewie as the pinball</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Q.LAZZARUS - Goodbye Horses"><source src="videos/Q.LAZZARUS%20-%20Goodbye%20Horses.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Q.LAZZARUS - Goodbye Horses</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Family Guy - Chris dances like Buffalo Bill"><source src="videos/family%20guy%20-%20chris%20dances%20like%20buffalo%20bill.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Family Guy - Chris dances like Buffalo Bill</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Make Him in the Style of Family Guy"><source src="videos/make_him_in_the_style_of_famil.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Make Him in the Style of Family Guy</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Morgan Wallen - Love Somebody (Audio)"><source src="videos/Morgan%20Wallen%20-%20Love%20Somebody%20(Audio).mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Morgan Wallen - Love Somebody (Audio)</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Morgan Wallen - Love Somebody (Audio) - web"><source src="videos/Morgan%20Wallen%20-%20Love%20Somebody%20(Audio)%20-%20web.mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Morgan Wallen - Love Somebody (Audio) - web</span></article>
+          <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Morgan Wallen - Smile (Official Music Video)"><source src="videos/Morgan%20Wallen%20-%20Smile%20(Official%20Music%20Video).mp4?v=2" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play video</button></div><span class="video-name">Morgan Wallen - Smile (Official Music Video)</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="section-inner">
+        <p class="closing-note">If our little boy grows up knowing just one thing, I hope he knows this: <strong>he was loved fiercely, every day, by the woman who made his whole world feel safe.</strong> And I hope you know how lucky I feel to love you, too.</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><strong>made for her little beautiful universe ♡</strong><p>For the best mom, the best son, and all the good days ahead.<br />FUCK THUNDER AND STRESS AND BULLSHIT!!!!!!<br /><span>Created by Zak 💖😘</span></p></footer>
-  <div id="imageModal" class="fullscreen-overlay" aria-hidden="true"><button id="closeImageModal" class="fullscreen-close" type="button" aria-label="Close expanded image">&times;</button><img id="fullscreenImage" class="fullscreen-image" src="" alt="" /></div>
+  <footer class="footer"><strong>To the heart of our little universe ♡</strong><p>Made with love, for all the beautiful days ahead.<br />Created by Zak 💖😘</p></footer>
+  <div id="imageModal" class="fullscreen-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Expanded photo">
+    <button id="closeImageModal" class="fullscreen-close" type="button" aria-label="Close expanded image">&times;</button>
+    <img id="fullscreenImage" class="fullscreen-image" src="" alt="" />
+  </div>
 
   <script>
     const notes = [
-      'You are doing better than you think, mama.',
-      'Your son is lucky to have your heart guiding him.',
-      'You deserve an iced coffee and a completely peaceful afternoon.',
-      'You make ordinary days feel special.',
-      'Your laugh is one of the best things in the world.',
-      'You are strong, loved, and allowed to rest.',
-      'The way you love your son is beautiful to witness.',
-      'Today looks better with a little Hello Kitty energy.'
+      'You are doing better than you think, and you are loved more than you know.',
+      'The world your boy gets to grow up in is kinder because you are in it.',
+      'You deserve a soft place to land, a quiet moment, and a little treat.',
+      'You do not have to be perfect to be everything your family needs.',
+      'The love you give is already making a beautiful difference.',
+      'You are allowed to rest. You are allowed to ask for help. You are deeply loved.',
+      'One day, he will understand all the little ways you made his world feel safe.',
+      "You are someone's favorite person, and you always will be."
     ];
     let lastNote = -1;
+    const noteDisplay = document.getElementById('noteDisplay');
     document.getElementById('reminderButton').addEventListener('click', () => {
       let next;
       do { next = Math.floor(Math.random() * notes.length); } while (next === lastNote);
       lastNote = next;
-      document.getElementById('noteDisplay').textContent = notes[next];
+      noteDisplay.textContent = notes[next];
     });
 
     const body = document.body;
+    const themeToggle = document.getElementById('darkModeToggle');
     const themeIcon = document.getElementById('themeIcon');
     function setTheme(dark) {
       body.classList.toggle('dark-mode', dark);
       themeIcon.textContent = dark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
       try {
         localStorage.setItem('theme', dark ? 'dark' : 'light');
       } catch (error) {
@@ -422,24 +701,58 @@
       console.warn('Could not read the saved theme preference:', error);
     }
     setTheme(savedTheme === 'dark');
-    document.getElementById('darkModeToggle').addEventListener('click', () => setTheme(!body.classList.contains('dark-mode')));
+    themeToggle.addEventListener('click', () => setTheme(!body.classList.contains('dark-mode')));
 
     const modal = document.getElementById('imageModal');
     const modalImage = document.getElementById('fullscreenImage');
-    function closeImage() { modal.classList.remove('visible'); modal.setAttribute('aria-hidden', 'true'); modalImage.src = ''; }
-    document.querySelectorAll('.memory img, .photo-card img, .art-card img, .about-photo, .hero-photo').forEach((image) => image.addEventListener('click', () => { modalImage.src = image.src; modalImage.alt = image.alt; modal.classList.add('visible'); modal.setAttribute('aria-hidden', 'false'); }));
-    document.getElementById('closeImageModal').addEventListener('click', closeImage);
+    const closeModalButton = document.getElementById('closeImageModal');
+    let lastFocusedImage = null;
+    function openImage(image) {
+      lastFocusedImage = image;
+      modalImage.src = image.src;
+      modalImage.alt = image.alt;
+      modal.classList.add('visible');
+      modal.setAttribute('aria-hidden', 'false');
+      closeModalButton.focus();
+    }
+    function closeImage() {
+      if (!modal.classList.contains('visible')) return;
+      modal.classList.remove('visible');
+      modal.setAttribute('aria-hidden', 'true');
+      modalImage.src = '';
+      lastFocusedImage?.focus();
+    }
+    document.querySelectorAll('.lightbox-image').forEach((image) => {
+      image.addEventListener('click', () => openImage(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openImage(image);
+        }
+      });
+    });
+    closeModalButton.addEventListener('click', closeImage);
     modal.addEventListener('click', (event) => { if (event.target === modal) closeImage(); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeImage(); });
 
     document.querySelectorAll('.video-item').forEach((item) => {
       const video = item.querySelector('video');
       const button = item.querySelector('.video-play-button');
-      const sync = () => { item.classList.toggle('playing', !video.paused); button.textContent = video.paused ? '▶ Play' : '⏸ Pause'; };
-      const markUnavailable = () => { item.classList.remove('playing'); button.disabled = true; button.textContent = 'Video unavailable'; };
+      const sync = () => {
+        item.classList.toggle('playing', !video.paused);
+        button.textContent = video.paused ? '▶ Play video' : '⏸ Pause video';
+      };
+      const markUnavailable = () => {
+        item.classList.remove('playing');
+        button.disabled = true;
+        button.textContent = 'Video unavailable';
+      };
       button.addEventListener('click', async () => {
-        try { if (video.paused) await video.play(); else video.pause(); sync(); }
-        catch (error) {
+        try {
+          if (video.paused) await video.play();
+          else video.pause();
+          sync();
+        } catch (error) {
           if (error instanceof DOMException && ['AbortError', 'NotAllowedError'].includes(error.name) && !video.error) {
             sync();
             return;
@@ -451,7 +764,10 @@
       video.addEventListener('play', sync);
       video.addEventListener('pause', sync);
       video.addEventListener('error', markUnavailable, { once: true });
-      video.addEventListener('ended', () => { item.classList.remove('playing'); button.textContent = '▶ Replay'; });
+      video.addEventListener('ended', () => {
+        item.classList.remove('playing');
+        button.textContent = '▶ Replay video';
+      });
     });
 
     const sections = [...document.querySelectorAll('main section[id]')];
@@ -462,7 +778,9 @@
         return;
       }
       entries.forEach((entry) => {
-        if (entry.isIntersecting) links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        if (entry.isIntersecting) {
+          links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
       });
     }, { rootMargin: '-35% 0px -55% 0px' });
     sections.forEach((section) => observer.observe(section));
