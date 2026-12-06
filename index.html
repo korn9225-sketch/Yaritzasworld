@@ -439,7 +439,14 @@
       const markUnavailable = () => { item.classList.remove('playing'); button.disabled = true; button.textContent = 'Video unavailable'; };
       button.addEventListener('click', async () => {
         try { if (video.paused) await video.play(); else video.pause(); sync(); }
-        catch { markUnavailable(); }
+        catch (error) {
+          if (error instanceof DOMException && ['AbortError', 'NotAllowedError'].includes(error.name) && !video.error) {
+            sync();
+            return;
+          }
+          markUnavailable();
+          console.error('Could not play video:', error);
+        }
       });
       video.addEventListener('play', sync);
       video.addEventListener('pause', sync);
