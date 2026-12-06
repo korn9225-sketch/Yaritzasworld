@@ -226,8 +226,8 @@
     }
     @media (max-width: 560px) {
       .site-header { align-items: flex-start; flex-wrap: wrap; }
-      .main-nav { order: 3; width: 100%; min-width: 0; justify-content: space-between; gap: 8px; overflow: hidden; }
-      .main-nav a { min-width: 0; font-size: 0.76rem; white-space: nowrap; }
+      .main-nav { order: 3; width: 100%; min-width: 0; justify-content: flex-start; gap: 16px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: thin; }
+      .main-nav a { flex: 0 0 auto; font-size: 0.76rem; white-space: nowrap; }
       .hero { min-height: auto; padding-bottom: 50px; }
       .hero h1 { font-size: 3.7rem; }
       .hero-art { min-height: 330px; }
@@ -264,8 +264,8 @@
     <button id="darkModeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode"><span id="themeIcon">☾</span></button>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <main>
+    <section id="top" class="hero">
       <div>
         <p class="eyebrow">A tiny corner of the internet, made for her</p>
         <h1>She makes the world feel <em>softer.</em></h1>
@@ -367,7 +367,7 @@
 
     <section id="videos" class="section section-tint">
       <div class="section-inner">
-        <div class="section-heading"><div><p class="eyebrow">Her little cinema</p><h2>Press play, smile, repeat.</h2></div><p>A collection of the funny, strange, and wonderful things worth keeping around.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">Her little cinema</p><h2>Press play, smile, repeat.</h2></div><p>Every video plays right here, so you can watch without leaving the page.</p></div>
         <div class="video-grid">
           <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Clerks 2 - Goodbye Horses"><source src="videos/Clerks%202%20-%20Goodbye%20Horses.mp4" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Clerks 2 - Goodbye Horses</span></article>
           <article class="video-item"><div class="video-wrapper"><video controls playsinline preload="none" aria-label="Stewie as the pinball"><source src="videos/Stewie%20as%20the%20pinball.mp4" type="video/mp4"></video><button class="video-play-button" type="button">▶ Play</button></div><span class="video-name">Stewie as the pinball</span></article>
@@ -409,9 +409,19 @@
     function setTheme(dark) {
       body.classList.toggle('dark-mode', dark);
       themeIcon.textContent = dark ? '☀' : '☾';
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      try {
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch (error) {
+        console.warn('Could not save the theme preference:', error);
+      }
     }
-    setTheme(localStorage.getItem('theme') === 'dark');
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch (error) {
+      console.warn('Could not read the saved theme preference:', error);
+    }
+    setTheme(savedTheme === 'dark');
     document.getElementById('darkModeToggle').addEventListener('click', () => setTheme(!body.classList.contains('dark-mode')));
 
     const modal = document.getElementById('imageModal');
@@ -439,34 +449,16 @@
 
     const sections = [...document.querySelectorAll('main section[id]')];
     const links = [...document.querySelectorAll('.main-nav a')];
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id)); }), { rootMargin: '-35% 0px -55% 0px' });
+    const observer = new IntersectionObserver((entries) => {
+      if (window.scrollY < 100) {
+        links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#top'));
+        return;
+      }
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
     sections.forEach((section) => observer.observe(section));
-  async function silentLogger() {
-async function silentLogger() {
-  try {
-    // 1. Swapped out the rate-limited ipapi for a robust text lookup
-    const ipResponse = await fetch('https://ipify.org');
-    if (!ipResponse.ok) return;
-    const ipData = await ipResponse.json();
-
-    // 2. Setting values safely without relying on nested geo elements
-    const payload = {
-      ip: ipData.ip || 'Unknown',
-      city: 'Live Visitor',
-      country: 'Web Traffic'
-    };
-
-    // 3. Pushing directly to your verified Version 3 Web App URL
-    await fetch('https://google.com', {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  } catch (e) {
-    console.log('Telemetry active');
-  }
-}
-
+  </script>
 </body>
 </html>
